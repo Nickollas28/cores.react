@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Seletor de Cores</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function SeletorCores(){
+
+  const [corAtual, setCorAtual] = React.useState("white")
+
+  const cores = ["Crimson","Royalblue","Olive","Gold","Mediumorchid"]
+
+  return(
+    <>
+      <h1 style={{textAlign:"center"}}>Seletor de Cores</h1>
+
+      <div style={{textAlign:"center"}}>
+
+        {cores.map((cor,i)=>(
+          <div
+            key={i}
+            onClick={()=>setCorAtual(cor)}
+            style={{
+              backgroundColor:cor,
+              width: corAtual === cor ? "50px" : "40px",
+              height: corAtual === cor ? "50px" : "40px",
+              borderRadius:"50%",
+              display:"inline-block",
+              margin:"10px",
+              cursor:"pointer",
+              boxShadow: corAtual === cor ? "0px 0px 10px black" : "none"
+            }}
+          >
+          </div>
+        ))}
+
+      </div>
+
+      <h2 style={{textAlign:"center"}}>
+        Cor selecionada: {corAtual}
+      </h2>
+
+      <div
+        style={{
+          backgroundColor:corAtual,
+          height:"200px",
+          margin:"20px",
+          textAlign:"center",
+          paddingTop:"80px",
+          fontWeight:"bold"
+        }}
+      >
+      
+      </div>
+
+    </>
+  )
+}
+
+function App(){
+  return <SeletorCores/>
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>)
+
+</script>
+
+</body>
+</html>
